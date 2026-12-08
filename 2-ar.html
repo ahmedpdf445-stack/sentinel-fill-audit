@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sentinel لتدقيق التنفيذ — كم يكلّفك تنفيذك فعلاً؟</title>
+<link rel="alternate" hreflang="en" href="index.html">
+<link rel="alternate" hreflang="ar" href="ar.html">
+<style>
+:root{
+  --ink:#0b0d10;--body:#1c2126;--mid:#616b78;--line:#e2e6ec;--paper:#fff;
+  --band:#f7f8fa;--accent:#0f62fe;--bad:#b3261e;--good:#1a7f4b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--body);
+  font:16px/1.75 "Noto Sans Arabic","Segoe UI",Tahoma,-apple-system,Helvetica,Arial,sans-serif;
+  direction:rtl;text-align:right;-webkit-font-smoothing:antialiased}
+.wrap{max-width:940px;margin:0 auto;padding:0 28px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;direction:ltr;display:inline-block}
+.kicker{font-size:11px;letter-spacing:.12em;color:var(--mid)}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(6px);z-index:10}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{font-weight:700;letter-spacing:-.01em;font-size:17px}
+.brand span{color:var(--mid);font-weight:400}
+nav a{color:var(--body);text-decoration:none;font-size:14px;margin-right:20px}
+nav a:hover{color:var(--accent)}
+.hero{padding:72px 0 40px;border-bottom:1px solid var(--line)}
+h1{font-size:46px;line-height:1.25;letter-spacing:-.01em;margin:14px 0 18px;max-width:22ch;color:var(--ink)}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{font-size:19px;color:var(--body);max-width:62ch;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;
+  padding:13px 22px;font-size:15px;font-weight:600;border-radius:2px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:hover{opacity:.88}
+.small{font-size:13px;color:var(--mid)}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+h2{font-size:13px;letter-spacing:.12em;color:var(--mid);margin:0 0 22px;font-weight:700}
+h3{font-size:20px;letter-spacing:-.01em;margin:0 0 8px;color:var(--ink)}
+p{margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.grid.two{grid-template-columns:repeat(2,1fr)}
+.card{border-top:2px solid var(--ink);padding-top:14px}
+.card .n{font-size:11px;letter-spacing:.1em;color:var(--mid)}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 10px}
+th,td{text-align:right;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;letter-spacing:.06em;color:var(--mid);font-weight:700}
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line)}
+.price>div{padding:26px 22px;border-left:1px solid var(--line)}
+.price>div:last-child{border-left:none}
+.price .amt{font-size:34px;letter-spacing:-.02em;color:var(--ink);margin:6px 0 2px;direction:ltr;text-align:right}
+.price .per{font-size:13px;color:var(--mid);margin-bottom:14px}
+.price ul{margin:0;padding-right:18px;padding-left:0;font-size:14px;color:var(--body)}
+.price li{margin:6px 0}
+.price .pick{background:var(--band)}
+.tag{display:inline-block;font-size:11px;border:1px solid var(--line);padding:3px 8px;color:var(--mid);border-radius:2px}
+.quote{border-right:3px solid var(--ink);border-left:none;padding:4px 18px 4px 0;font-size:18px;color:var(--ink);
+  max-width:64ch}
+.honest{background:var(--band);border:1px solid var(--line);padding:22px 24px}
+.honest h3{margin-bottom:10px}
+.honest ul{margin:0;padding-right:18px;padding-left:0}
+.honest li{margin:7px 0;font-size:15px}
+footer{padding:34px 0 60px;color:var(--mid);font-size:13px}
+footer a{color:var(--mid)}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:6px 18px;font-size:14px}
+.kv dt{color:var(--mid)}
+.kv dd{margin:0}
+.pay{border:1px solid var(--line);background:var(--band);padding:16px 18px;font-size:14px;margin-top:16px}
+@media(max-width:760px){
+  h1{font-size:32px}
+  .grid,.grid.two,.price{grid-template-columns:1fr}
+  .price>div{border-left:none;border-bottom:1px solid var(--line)}
+  nav{display:none}
+}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="brand">Sentinel <span>لتدقيق التنفيذ</span></div>
+  <nav>
+    <a href="#what">ما تحصل عليه</a>
+    <a href="#how">كيف يعمل</a>
+    <a href="#price">السعر</a>
+    <a href="#limits">الحدود</a>
+    <a href="index.html" style="border:1px solid var(--line);padding:6px 12px">English</a>
+    <a href="mailto:ahmedpdf445@gmail.com?subject=طلب%20تدقيق%20تنفيذ" class="btn" style="padding:8px 14px;margin-right:20px">اطلب تدقيقاً</a>
+  </nav>
+</div></header>
+
+<div class="wrap hero">
+  <div class="kicker">Sentinel Holdings Group &middot; قياس التنفيذ &middot; الإصدار 0.1</div>
+  <h1>تنفيذك يكلّفك أكثر من عمولاتك. وهذا هو <em>الرقم</em>.</h1>
+  <p class="lede">أرسل سجلات التنفيذ الخاصة بك، ويصلك تقرير مقيس: ما دفعه كل أمر رئيسي عند الوصول، وكم منه
+  كان تأخيراً، وكم كان حجماً، وكم كان منصّة، وماذا فعل السوق بك بعد أن تداولت. بالأرقام لا بالانطباعات.</p>
+  <div class="cta">
+    <a class="btn" href="mailto:ahmedpdf445@gmail.com?subject=طلب%20تدقيق%20تنفيذ">اطلب تدقيقاً</a>
+    <a class="btn ghost" href="#what">ماذا يوجد في التقرير</a>
+  </div>
+  <p class="small" style="margin-top:16px">لا مفاتيح لمنصّات. لا إرسال أوامر. لا وصول إلى حسابك.
+  يكفي ملف CSV لسجلات التنفيذ وبيانات سوق عامة.</p>
+</div>
+
+<section id="problem"><div class="wrap">
+  <h2>الفجوة</h2>
+  <p class="quote">الاختبار الخلفي يقول شيئاً، وحسابك يقول شيئاً آخر، والفرق كله في التنفيذ.
+  الانزلاق السعري هو الجزء الذي لا يعرضه لك أحد.</p>
+  <div class="grid" style="margin-top:26px">
+    <div class="card"><div class="n">ما لديك</div>
+      <h3>سجل صفقات ونتيجة</h3>
+      <p class="small">بيانات كافية للإجابة على السؤال. ولا شيء يجيب عليه.</p></div>
+    <div class="card"><div class="n">ما تعطيه الأدوات الرخيصة</div>
+      <h3>رقم واحد بلا مصدر</h3>
+      <p class="small">لوحة تعرض متوسط الانزلاق، ولا تقول لك هل جاء من حجمك، أم من ساعتك،
+      أم من المنصّة، أم من سرعة ردّك.</p></div>
+    <div class="card"><div class="n">ما تشتريه المؤسسات</div>
+      <h3>ارتباط يُحجز مسبقاً</h3>
+      <p class="small">مراجعات التنفيذ تُباع كمشروع: مكالمة، واتفاقية بيانات، وأسابيع انتظار.
+      وبأسعار مكاتب تتداول بمئات الملايين.</p></div>
+  </div>
+</div></section>
+
+<section id="what"><div class="wrap">
+  <h2>ما تحصل عليه</h2>
+  <p style="max-width:64ch">تقرير واحد، نحو عشر صفحات، يُبنى من سجلاتك أنت. كل رقم يحمل حجم العيّنة
+  التي جاء منها، وكل تقطيع أصغر من أن يُبنى عليه شيء يُعلَّم بأنه ضعيف، لا يُدمج في متوسط يبدو واثقاً.</p>
+  <table>
+    <thead><tr><th style="width:34%">القياس</th><th>على ماذا يجيب</th></tr></thead>
+    <tbody>
+      <tr><td><strong>الانزلاق عند الوصول</strong></td><td>متوسط سعر تنفيذك مقابل منتصف السوق في لحظة بدء الأمر.</td></tr>
+      <tr><td><strong>من القرار إلى التنفيذ</strong></td><td>متوسط تنفيذك مقابل السعر لحظة اتخاذ القرار، فيظهر التأخير قبل أول أمر فرعي كتكلفة بالدولار.</td></tr>
+      <tr><td><strong>مقابل VWAP الفترة</strong></td><td>متوسط تنفيذك مقابل متوسط السوق المرجّح بالحجم خلال نافذة عمل كل أمر.</td></tr>
+      <tr><td><strong>عبء العمولات</strong></td><td>ما تكلّفه العمولات بنقاط أساس من القيمة المتداولة، منفصلة عن كل شيء آخر.</td></tr>
+      <tr><td><strong>قياس ما بعد التنفيذ: 1 و5 و15 دقيقة</strong></td><td>أين ذهب منتصف السوق بعد آخر تنفيذ لك. السالب يعني أن السوق تحرّك ضدّك بعد أن تداولت.</td></tr>
+      <tr><td><strong>تقطيع حسب الحجم والساعة والمنصّة</strong></td><td>أي أحجام الأوامر وأي الساعات وأي المنصّات تكلّفك فعلاً، مع حجم العيّنة وعلامة العيّنة الضعيفة.</td></tr>
+      <tr><td><strong>تحويل كل نتيجة إلى دولارات</strong></td><td>كل نتيجة محسوبة بالدولار على نافذة القياس ومرتّبة، فيأتي أرخص إصلاح أولاً.</td></tr>
+      <tr><td><strong>ثلاثة تغييرات تستحق التنفيذ</strong></td><td>محدّدة وقابلة للفحص، بالترتيب الذي تدعمه الأرقام.</td></tr>
+    </tbody>
+  </table>
+  <p class="small">نموذج التقرير: <a href="sample_report.html">مكتب محاكى، على شريط أسعار Kraken الحقيقي
+  لـ BTC وETH، و240 أمراً رئيسياً، وقيمة متداولة 35.1 مليون دولار</a>. التنفيذ المحاكى مكتوب عليه أنه محاكى
+  في كل موضع يظهر فيه.</p>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>كيف يعمل</h2>
+  <div class="grid">
+    <div class="card"><div class="n">01</div><h3>صدّر سجلاتك</h3>
+      <p class="small">ملف CSV أو XLSX فيه الوقت، والأداة، والجهة، والكمية، وسعر التنفيذ. العمولة ومعرّف
+      الأمر والمنصّة اختيارية لكنها تحسّن التقرير: بوجود معرّف الأمر تُجمع الأوامر الفرعية حسب الأمر
+      الذي أنشأها، لا حسب التوقيت.</p></div>
+    <div class="card"><div class="n">02</div><h3>أرسله</h3>
+      <p class="small">يُقاس الملف مقابل بيانات سوق عامة للنافذة نفسها بدقة دقيقة واحدة، ويُحذف بعد
+      تسليم التقرير. لا مفاتيح ولا وصول إلى حسابك.</p></div>
+    <div class="card"><div class="n">03</div><h3>اقرأ الرقم</h3>
+      <p class="small">يصلك التقرير PDF والأرقام الخام JSON، فيستطيع فريقك إعادة حساب أي رقم فيه.
+      لا شيء مخفي خلف لوحة تحكّم.</p></div>
+  </div>
+</div></section>
+
+<section id="price"><div class="wrap">
+  <h2>السعر</h2>
+  <div class="price">
+    <div>
+      <div class="kicker">عيّنة</div>
+      <div class="amt">$0</div>
+      <div class="per">أداة واحدة، حتى 7 أيام</div>
+      <ul>
+        <li>التقرير كاملاً على نافذة قصيرة</li>
+        <li>لترى هل تقول الأرقام شيئاً على بياناتك</li>
+        <li>واحدة لكل مكتب</li>
+      </ul>
+    </div>
+    <div class="pick">
+      <div class="kicker">تدقيق واحد</div>
+      <div class="amt">$299</div>
+      <div class="per">لكل تدقيق</div>
+      <ul>
+        <li>حتى 5 أدوات، و90 يوماً من السجلات</li>
+        <li>تقرير PDF وملف JSON</li>
+        <li>جولة واحدة من الأسئلة على النتائج</li>
+        <li>حذف السجلات بعد التسليم</li>
+      </ul>
+    </div>
+    <div>
+      <div class="kicker">اشتراك مكتب</div>
+      <div class="amt">$899</div>
+      <div class="per">شهرياً</div>
+      <ul>
+        <li>تدقيقات عند الطلب، حتى 10 أدوات</li>
+        <li>تحديث أسبوعي على النافذة نفسها</li>
+        <li>مقارنة شهر بشهر</li>
+        <li>إلغاء في أي شهر</li>
+      </ul>
+    </div>
+  </div>
+  <div class="pay">
+    <strong>كيف تدفع:</strong> لا توجد بوابة دفع على هذا الموقع ولا نطلب بيانات بطاقة، لا هنا ولا في أي
+    رسالة. تُرسل طلباً بالبريد، نؤكّد معك نافذة القياس والأداة، ثم تصلك فاتورة. يبدأ العمل بعد السداد،
+    ولا شيء يُحسب قبل ذلك.
+  </div>
+  <p class="small" style="margin-top:14px">سعر الإطلاق. لم يدفعه مكتب حتى الآن: هذا الإصدار 0.1 وسيُراجع
+  السعر بعد أول عدة تدقيقات.</p>
+</div></section>
+
+<section id="limits"><div class="wrap">
+  <h2>ما ليس هذا</h2>
+  <div class="honest">
+    <h3>اقرأ هذا قبل أن تطلب</h3>
+    <ul>
+      <li><strong>ليس توصية ولا إشارة ولا روبوت تداول.</strong> التقرير يقيس ما فعله تنفيذك فعلاً.
+      لا يتنبأ بالأسعار، وليس نصيحة استثمارية.</li>
+      <li><strong>لا وعد بالربح.</strong> تكلفة تنفيذ أقل ليست استراتيجية رابحة، ونافذة جيدة ليست
+      تنبؤاً بالنافذة التالية.</li>
+      <li><strong>يرى التنفيذ لا الأوامر.</strong> الأوامر التي لم ترسلها، والسيولة التي لم تكن موجودة،
+      وسبب الصفقة، كلها خارج البيانات.</li>
+      <li><strong>بيانات أعمدة عامة، لا دفتر أوامر.</strong> دقة دقيقة واحدة، بلا موقع في الطابور
+      وبلا هوية متداولين. وأي قياس يحتاج دفتر الأوامر يُعلَن أنه غير قابل للقياس، لا يُقدَّر.</li>
+      <li><strong>القياس بعد التنفيذ دليل لا برهان.</strong> النتيجة السالبة هي شكل من يُقتنص، وهي أيضاً
+      شكل الحركة الاتجاهية. التقرير يقول ذلك بجانب الرقم.</li>
+      <li><strong>الإصدار 0.1.</strong> المحرّك والطريقة ومعاملاتها تُنشر مع التقرير. وإذا لم يكن تقطيع
+      ما قابلاً للقياس على بياناتك، يقول التقرير ذلك بدل أن يملأ الفراغ.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="start"><div class="wrap">
+  <h2>ابدأ</h2>
+  <div class="grid two">
+    <div>
+      <h3>اطلب العيّنة المجانية</h3>
+      <p class="small">أرسل سجلات أداة واحدة حتى سبعة أيام، مع المنصّة والنافذة الزمنية. يصلك التقرير
+      كاملاً، مع جواب صريح: هل العيّنة كبيرة بما يكفي لتقول شيئاً.</p>
+      <p class="small"><strong><span class="mono">ahmedpdf445@gmail.com</span></strong> &middot; عنوان الرسالة:
+      <span class="mono">sample audit</span></p>
+    </div>
+    <div>
+      <h3>ماذا ترسل</h3>
+      <dl class="kv">
+        <dt>مطلوب</dt><dd>الوقت، الأداة، الجهة، الكمية، سعر التنفيذ</dd>
+        <dt>اختياري</dt><dd>العمولة، معرّف الأمر، المنصّة، سعر القرار</dd>
+        <dt>الصيغة</dt><dd>CSV أو XLSX أو تصدير المنصّة</dd>
+        <dt>النافذة</dt><dd>حتى 90 يوماً، من أداة إلى خمس</dd>
+        <dt>لا ترسل أبداً</dt><dd>مفاتيح، كلمات مرور، وصول إلى الحساب</dd>
+      </dl>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p>Sentinel لتدقيق التنفيذ &middot; الطريقة الإصدار 0.1 &middot; مبني على طريقة GHOST لتحليل تدفّق الأوامر،
+  منشورة بنتائجها وبإخفاقاتها. قياس فقط: لا وصول للتداول، لا مفاتيح، لا إرسال أوامر، لا نصائح.</p>
+  <p>كل رقم في أي تقرير مقيس على السجلات المرسلة وبيانات السوق العامة المعلنة فقط. والأمثلة المحاكاة
+  مكتوب عليها أنها محاكاة.</p>
+  <p>Sentinel Holdings Group اسم تجاري. لا يُدّعى في هذه الصفحة أي رقم تسجيل شركة ولا عنوان، ولا ينبغي
+  فهم شيء من هذا القبيل منها.</p>
+</div></footer>
+
+</body>
+</html>

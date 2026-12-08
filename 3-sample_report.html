@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sentinel Fill Audit</title><style>
+:root{--ink:#0f1115;--mid:#5b6472;--line:#dfe3ea;--paper:#fff;--band:#f6f7f9;
+--good:#1a7f4b;--bad:#b3261e;--accent:#111827}
+*{box-sizing:border-box}
+body{margin:0;background:#eef0f4;color:var(--ink);
+font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.page{max-width:940px;margin:0 auto;background:var(--paper);padding:44px 52px 56px;
+box-shadow:0 1px 3px rgba(15,17,21,.08)}
+.kicker{letter-spacing:.16em;text-transform:uppercase;font-size:11px;color:var(--mid)}
+h1{font-size:30px;margin:6px 0 4px;letter-spacing:-.01em}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.1em;margin:38px 0 10px;
+padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:14px;margin:18px 0 6px}
+.sub{color:var(--mid);font-size:13px}
+.hero{display:flex;gap:28px;align-items:flex-start;margin:26px 0 8px;padding:22px 24px;
+background:var(--band);border:1px solid var(--line)}
+.hero .big{font-size:40px;line-height:1;letter-spacing:-.02em}
+.hero .big small{font-size:15px;color:var(--mid);letter-spacing:0}
+.grade{width:64px;height:64px;border:2px solid var(--accent);display:flex;align-items:center;
+justify-content:center;font-size:26px;font-weight:600;flex:0 0 64px}
+.verdict{flex:1}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0 4px}
+th,td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--mid);font-size:11.5px;text-transform:uppercase;letter-spacing:.07em}
+tbody tr:hover{background:#fafbfc}
+td.pos{color:var(--bad)}
+td.l{text-align:left}
+td.neg{color:var(--good)}
+.note{color:var(--mid);font-size:12.5px;margin:6px 0 0}
+ul.actions{margin:8px 0 0;padding-left:18px}
+ul.actions li{margin:6px 0}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:10px}
+.card{border:1px solid var(--line);padding:12px 14px}
+.card .k{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mid)}
+.card .v{font-size:20px;margin-top:2px}
+.flag{display:inline-block;font-size:11px;padding:1px 6px;border:1px solid var(--line);color:var(--mid)}
+.limits{background:var(--band);border:1px solid var(--line);padding:16px 18px;font-size:13px}
+.limits li{margin:5px 0}
+footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);
+color:var(--mid);font-size:11.5px}
+@media print{body{background:#fff}.page{box-shadow:none;padding:0}
+table,.limits,.hero,.cards{page-break-inside:avoid}
+h2{page-break-after:avoid}}
+</style></head>
+<body><div class="page">
+<div class="kicker">Sentinel Fill Audit &middot; method v0.1</div>
+<h1>What your fills cost you</h1>
+<p class="sub">BTCUSD &middot; ETHUSD &middot; 1-minute bars &middot; 2026-12-08 02:55 to 2026-12-08 13:43 UTC
+&middot; generated 2026-12-08 14:33</p>
+
+<div class="hero">
+  <div class="grade">C</div>
+  <div class="verdict">
+    <div class="big">7.83 bps<br><small>$27,471 of measured execution cost</small></div>
+    <p style="margin:10px 0 0">Arrival slippage is material but not extreme. The market moves against the desk after it trades (5.0 bps over 15m), which is what being picked off looks like.</p>
+  </div>
+</div>
+<p class="note">Headline = fees + arrival slippage. Both are measured per parent order and both add up.
+Markouts are a separate lens, shown below, and are not folded into it.</p>
+
+
+<h2>What the window contains</h2>
+<div class="cards">
+  <div class="card"><div class="k">Parent orders</div><div class="v">240 of 240 matched</div></div>
+  <div class="card"><div class="k">Fills</div><div class="v">834</div></div>
+  <div class="card"><div class="k">Notional</div><div class="v">$35,073,568</div></div>
+  <div class="card"><div class="k">Fills per parent</div><div class="v">3.5</div></div>
+</div>
+<p class="note">Parents grouped by order_id. market data resolution is 60s, so markouts are measured at that floor.</p>
+
+<h2>Three changes worth making</h2>
+<ul class="actions"><li>Trim the first child of each parent, or post it, and re-run the audit on the next window.</li><li>Stand down or split the 500k - 2m band: it pays 6.3 bps at arrival against 2.5 bps in under 25k.</li><li>Fees are 3.1 bps of notional; check maker/taker mix before changing anything else.</li></ul>
+
+<h2>Every benchmark</h2>
+<table><thead><tr><th>Benchmark</th><th>bps (cost +)</th><th>$</th><th>orders</th></tr></thead><tbody><tr><td class="l">Arrival mid</td><td class="pos">+4.70</td><td class="pos">$16,482</td><td class="">240</td></tr><tr><td class="l">Interval VWAP</td><td class="pos">+4.59</td><td class="pos">$16,098</td><td class="">240</td></tr><tr><td class="l">Decision price</td><td class="pos">+9.20</td><td class="pos">$32,250</td><td class="">240</td></tr><tr><td class="l">Fees</td><td class="pos">+3.13</td><td class="pos">$10,988</td><td class="">240</td></tr><tr><td class="l">Markout +1m (favourable)</td><td class="neg">-3.67</td><td class="pos">$12,860</td><td class="">240</td></tr><tr><td class="l">Markout +5m (favourable)</td><td class="neg">-5.64</td><td class="pos">$19,766</td><td class="">240</td></tr><tr><td class="l">Markout +15m (favourable)</td><td class="neg">-4.96</td><td class="pos">$17,384</td><td class="">240</td></tr></tbody></table>
+<p class="note">Cost is signed positive: a positive arrival number is money the desk paid. Markout is signed
+in the desk's favour: a negative markout is adverse selection.</p>
+
+<h2>Findings, with the dollar figure attached</h2>
+<table><thead><tr><th>Finding</th><th>What was measured</th><th>$ impact</th><th>n</th></tr></thead><tbody><tr><td class="l">Fees</td><td class="l">3.13 bps of notional, $10,988 over the window</td><td class="pos">$10,988</td><td class="">240</td></tr><tr><td class="l">Arrival slippage</td><td class="l">fills land 4.70 bps worse than the mid when the order started, $16,482 over the window</td><td class="pos">$16,482</td><td class="">240</td></tr><tr><td class="l">Against interval VWAP</td><td class="l">4.59 bps against market VWAP over each order&#x27;s working window, $16,098</td><td class="pos">$16,098</td><td class="">240</td></tr><tr><td class="l">Markout after 15m</td><td class="l">-4.96 bps in the desk&#x27;s favour after the last fill (4.96 bps adverse), $17,384</td><td class="pos">$17,384</td><td class="">240</td></tr><tr><td class="l">Size band</td><td class="l">500k - 2m orders cost 6.27 bps at arrival against 2.52 bps for under 25k, a 3.75 bps gap (12 and 17 orders)</td><td class="pos">$3,139</td><td class="">12</td></tr></tbody></table>
+
+<h2>Where the cost sits</h2>
+<h3>By order size</h3>
+<table><thead><tr><th>Cut</th><th>Orders</th><th>Notional</th><th>Arrival bps</th><th>Fee bps</th><th>Arrival $</th></tr></thead><tbody><tr><td class="l">100k - 500k</td><td class="">88</td><td class="">$19,178,768</td><td class="pos">+4.61</td><td class="pos">+3.02</td><td class="">$8,843</td></tr><tr><td class="l">500k - 2m</td><td class="">12</td><td class="">$8,372,494</td><td class="pos">+6.27</td><td class="pos">+3.38</td><td class="">$5,248</td></tr><tr><td class="l">25k - 100k</td><td class="">123</td><td class="">$7,256,111</td><td class="pos">+3.20</td><td class="pos">+3.13</td><td class="">$2,324</td></tr><tr><td class="l">under 25k</td><td class="">17</td><td class="">$266,195</td><td class="pos">+2.52</td><td class="pos">+3.37</td><td class="">$67</td></tr></tbody></table>
+<h3>By time of day</h3>
+<table><thead><tr><th>Cut</th><th>Orders</th><th>Notional</th><th>Arrival bps</th><th>Fee bps</th><th>Arrival $</th></tr></thead><tbody><tr><td class="l">04-08 UTC</td><td class="">99</td><td class="">$14,603,100</td><td class="pos">+4.76</td><td class="pos">+3.04</td><td class="">$6,957</td></tr><tr><td class="l">08-12 UTC</td><td class="">78</td><td class="">$11,427,970</td><td class="pos">+4.71</td><td class="pos">+3.23</td><td class="">$5,382</td></tr><tr><td class="l">12-16 UTC</td><td class="">39</td><td class="">$5,986,674</td><td class="pos">+4.52</td><td class="pos">+3.00</td><td class="">$2,709</td></tr><tr><td class="l">00-04 UTC</td><td class="">24</td><td class="">$3,055,824</td><td class="pos">+4.69</td><td class="pos">+3.48</td><td class="">$1,434</td></tr></tbody></table>
+<h3>By venue or instrument</h3>
+<table><thead><tr><th>Cut</th><th>Orders</th><th>Notional</th><th>Arrival bps</th><th>Fee bps</th><th>Arrival $</th></tr></thead><tbody><tr><td class="l">kraken</td><td class="">240</td><td class="">$35,073,568</td><td class="pos">+4.70</td><td class="pos">+3.13</td><td class="">$16,482</td></tr></tbody></table>
+
+<h2>Ten largest parents</h2>
+<table><thead><tr><th>Largest parents</th><th>Notional</th><th>Arrival bps</th><th>Fee bps</th><th>Fills</th><th>Cost $</th></tr></thead><tbody><tr><td class="l">ETHUSD sell</td><td class="">$1,068,021</td><td class="pos">+6.11</td><td class="pos">+2.38</td><td class="">1</td><td class="pos">$907</td></tr><tr><td class="l">BTCUSD buy</td><td class="">$949,031</td><td class="pos">+7.62</td><td class="pos">+2.16</td><td class="">1</td><td class="pos">$928</td></tr><tr><td class="l">ETHUSD buy</td><td class="">$852,987</td><td class="pos">+6.30</td><td class="pos">+5.23</td><td class="">1</td><td class="pos">$983</td></tr><tr><td class="l">ETHUSD sell</td><td class="">$770,358</td><td class="pos">+5.81</td><td class="pos">+4.38</td><td class="">6</td><td class="pos">$785</td></tr><tr><td class="l">ETHUSD buy</td><td class="">$726,918</td><td class="pos">+6.77</td><td class="pos">+4.27</td><td class="">2</td><td class="pos">$803</td></tr><tr><td class="l">BTCUSD buy</td><td class="">$672,446</td><td class="pos">+6.15</td><td class="pos">+3.54</td><td class="">4</td><td class="pos">$651</td></tr><tr><td class="l">BTCUSD buy</td><td class="">$589,534</td><td class="pos">+6.65</td><td class="pos">+4.02</td><td class="">1</td><td class="pos">$629</td></tr><tr><td class="l">ETHUSD sell</td><td class="">$576,100</td><td class="pos">+6.14</td><td class="pos">+3.80</td><td class="">6</td><td class="pos">$573</td></tr><tr><td class="l">BTCUSD buy</td><td class="">$573,492</td><td class="pos">+6.15</td><td class="pos">+3.91</td><td class="">4</td><td class="pos">$577</td></tr><tr><td class="l">ETHUSD buy</td><td class="">$552,857</td><td class="pos">+5.56</td><td class="pos">+1.77</td><td class="">4</td><td class="pos">$405</td></tr></tbody></table>
+
+<h2>Method and parameters</h2>
+<table><tbody><tr><td>fills file</td><td style='text-align:left'>examples/demo_fills.csv</td></tr><tr><td>rows read</td><td style='text-align:left'>834</td></tr><tr><td>rows used</td><td style='text-align:left'>834</td></tr><tr><td>dropped</td><td style='text-align:left'>none</td></tr><tr><td>grouping</td><td style='text-align:left'>order_id when present, else same symbol and side with gaps &lt;= 60s</td></tr><tr><td>horizons</td><td style='text-align:left'>60s, 300s, 900s</td></tr><tr><td>market data</td><td style='text-align:left'>BTCUSD: public bars, XBTUSD.csv, 60s; ETHUSD: public bars, ETHUSD.csv, 60s</td></tr><tr><td>mid definition</td><td style='text-align:left'>(high + low) / 2 of the containing bar</td></tr><tr><td>cost sign</td><td style='text-align:left'>positive = paid by the desk</td></tr></tbody></table>
+<p class="note">Mid is the (high + low) / 2 of the bar containing the timestamp. Interval VWAP is the
+volume-weighted typical price of the bars between the first and last fill. Markout is the mid at the
+stated horizon after the last fill, signed in the trade's direction.</p>
+
+<h2>What this report cannot tell you</h2>
+<div class="limits"><ul>
+<li>It measures the fills you sent. It cannot see the orders you did not send, the liquidity that was
+not there, or the decision that came before the order.</li>
+<li>Market data here is public and bar-based. It has no order book, no queue position and no
+participant identity, so queue loss and the true spread paid sit outside it.</li>
+<li>Markouts are a proxy for being picked off. They are also what a directional move looks like. A
+negative markout is evidence to investigate, not proof of anything.</li>
+<li>Nothing here is a forecast. Past execution cost does not predict the next window, and none of this
+is investment advice.</li>
+<li>Groups built without an order id are inferred from timing and can merge two parents or split one.</li>
+</ul></div>
+
+<footer>Sentinel Fill Audit &middot; method v0.1 &middot; no trading access, no keys, no order placement.
+Every figure is measured on the supplied records and the stated public data, and nothing else.</footer>
+</div></body></html>

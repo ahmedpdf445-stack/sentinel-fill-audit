@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sentinel Fill Audit - what your fills actually cost you</title>
+<link rel="alternate" hreflang="ar" href="ar.html">
+<link rel="alternate" hreflang="en" href="index.html">
+<style>
+:root{
+  --ink:#0b0d10;--body:#1c2126;--mid:#616b78;--line:#e2e6ec;--paper:#fff;
+  --band:#f7f8fa;--accent:#0f62fe;--bad:#b3261e;--good:#1a7f4b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--body);
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:940px;margin:0 auto;padding:0 28px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mid)}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(6px);z-index:10}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-weight:650;letter-spacing:-.01em}
+.brand span{color:var(--mid);font-weight:400}
+nav a{color:var(--body);text-decoration:none;font-size:14px;margin-left:22px}
+nav a:hover{color:var(--accent)}
+.hero{padding:76px 0 40px;border-bottom:1px solid var(--line)}
+h1{font-size:52px;line-height:1.06;letter-spacing:-.028em;margin:16px 0 18px;max-width:16ch;color:var(--ink)}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{font-size:19px;color:var(--body);max-width:60ch;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;
+  padding:13px 22px;font-size:15px;font-weight:550;border-radius:2px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:hover{opacity:.88}
+.small{font-size:13px;color:var(--mid)}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mid);
+  margin:0 0 22px;font-weight:600}
+h3{font-size:20px;letter-spacing:-.01em;margin:0 0 8px;color:var(--ink)}
+p{margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.grid.two{grid-template-columns:repeat(2,1fr)}
+.card{border-top:2px solid var(--ink);padding-top:14px}
+.card .n{font-size:11px;letter-spacing:.14em;color:var(--mid);text-transform:uppercase}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:6px 0 10px}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);font-weight:600}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line)}
+.price>div{padding:26px 22px;border-right:1px solid var(--line)}
+.price>div:last-child{border-right:none}
+.price .amt{font-size:34px;letter-spacing:-.02em;color:var(--ink);margin:6px 0 2px}
+.price .per{font-size:13px;color:var(--mid);margin-bottom:14px}
+.price ul{margin:0;padding-left:18px;font-size:14px;color:var(--body)}
+.price li{margin:6px 0}
+.price .pick{background:var(--band)}
+.tag{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+  border:1px solid var(--line);padding:3px 8px;color:var(--mid);border-radius:2px}
+.quote{border-left:3px solid var(--ink);padding:4px 0 4px 18px;font-size:18px;color:var(--ink);
+  max-width:62ch}
+.honest{background:var(--band);border:1px solid var(--line);padding:22px 24px}
+.honest h3{margin-bottom:10px}
+.honest ul{margin:0;padding-left:18px}
+.honest li{margin:7px 0;font-size:15px}
+footer{padding:34px 0 60px;color:var(--mid);font-size:13px}
+footer a{color:var(--mid)}
+.stack{display:flex;flex-direction:column;gap:18px}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:6px 18px;font-size:14px}
+.kv dt{color:var(--mid)}
+.kv dd{margin:0}
+@media(max-width:760px){
+  h1{font-size:36px}
+  .grid,.grid.two,.price{grid-template-columns:1fr}
+  .price>div{border-right:none;border-bottom:1px solid var(--line)}
+  nav{display:none}
+}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="brand">Sentinel <span>Fill Audit</span></div>
+  <nav>
+    <a href="#what">What you get</a>
+    <a href="#how">How it works</a>
+    <a href="#price">Price</a>
+    <a href="#limits">Limits</a>
+    <a href="ar.html" style="border:1px solid var(--line);padding:6px 12px">العربية</a>
+    <a href="mailto:ahmedpdf445@gmail.com?subject=Audit%20request" class="btn" style="padding:8px 14px;margin-left:22px">Request an audit</a>
+  </nav>
+</div></header>
+
+<div class="wrap hero">
+  <div class="kicker">Sentinel Holdings Group &middot; execution measurement &middot; v0.1</div>
+  <h1>Your fills cost more than your fees. Here is <em>the number</em>.</h1>
+  <p class="lede">Send your execution records. Get back a measured report: what each parent order paid at
+  arrival, how much of it was delay, how much was size, how much was the venue, and what the market did
+  to you after you traded. In dollars, not opinions.</p>
+  <div class="cta">
+    <a class="btn" href="mailto:ahmedpdf445@gmail.com?subject=Audit%20request">Request an audit</a>
+    <a class="btn ghost" href="#what">See what is in the report</a>
+  </div>
+  <p class="small" style="margin-top:16px">No exchange keys. No order placement. No trading access.
+  A CSV of fills and public market data are enough.</p>
+</div>
+
+<section id="problem"><div class="wrap">
+  <h2>The gap</h2>
+  <p class="quote">Your backtest says one thing, your account says another, and the difference is
+  somewhere in the fills. Slippage is the part nobody shows you.</p>
+  <div class="grid" style="margin-top:26px">
+    <div class="card"><div class="n">What you have</div>
+      <h3>A P&amp;L and a fill log</h3>
+      <p class="small">Enough data to answer the question. Nothing that answers it.</p></div>
+    <div class="card"><div class="n">What the cheap tools give you</div>
+      <h3>One number, no source</h3>
+      <p class="small">A dashboard shows average slippage. It does not tell you whether it came from
+      your size, your hour, your venue, or your reaction time.</p></div>
+    <div class="card"><div class="n">What the institutions buy</div>
+      <h3>A booked engagement</h3>
+      <p class="small">Execution reviews are sold per project, with a call, a data agreement and a
+      multi-week turnaround. Priced for desks that trade nine figures.</p></div>
+  </div>
+</div></section>
+
+<section id="what"><div class="wrap">
+  <h2>What you get</h2>
+  <p style="max-width:64ch">One report, about ten pages, generated from your own records. Every figure
+  carries the sample size it came from, and every cut that is too thin to trust is marked thin instead
+  of averaged into a number that looks confident.</p>
+  <table>
+    <thead><tr><th style="width:34%">Measurement</th><th>What it answers</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Arrival slippage</strong></td><td>Your average fill against the mid at the moment the order started.</td></tr>
+      <tr><td><strong>Decision to fill</strong></td><td>Average fill against the price when the decision was made, so the delay before the first child order shows up as money.</td></tr>
+      <tr><td><strong>Against interval VWAP</strong></td><td>Your average fill against market VWAP over each order's own working window.</td></tr>
+      <tr><td><strong>Fee drag</strong></td><td>What fees cost in basis points of notional, separate from everything else.</td></tr>
+      <tr><td><strong>Markouts at 1, 5 and 15 minutes</strong></td><td>Where the mid went after your last fill. Negative means the market moved against you right after you traded.</td></tr>
+      <tr><td><strong>Size, hour and venue cuts</strong></td><td>Which order sizes, which hours and which venues actually cost you, with sample sizes and a thin-sample flag.</td></tr>
+      <tr><td><strong>Dollar attribution</strong></td><td>Every finding converted into dollars over the window, ranked, so the cheapest fix comes first.</td></tr>
+      <tr><td><strong>Three changes worth making</strong></td><td>Specific and checkable, in the order the numbers support them.</td></tr>
+    </tbody>
+  </table>
+  <p class="small">Sample report: <a href="sample_report.html">a simulated desk, real Kraken BTC and ETH tape,
+  240 parent orders, $35.1m notional</a>. Simulated execution is labelled as simulated everywhere it appears.</p>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <div class="grid">
+    <div class="card"><div class="n">01</div><h3>Export your fills</h3>
+      <p class="small">A CSV or XLSX with time, instrument, side, quantity, price. Fee, order id and venue
+      are optional but make the report better: with an order id, child fills are grouped by the order that
+      produced them instead of by timing.</p></div>
+    <div class="card"><div class="n">02</div><h3>Send it</h3>
+      <p class="small">Upload the file. It is measured against public market data for the same window,
+      at one-minute resolution, and deleted after the report is delivered. No keys, no account access.</p></div>
+    <div class="card"><div class="n">03</div><h3>Read the number</h3>
+      <p class="small">You get the report as a PDF and the raw numbers as JSON, so your own side can
+      recompute any figure in it. Nothing is hidden behind a dashboard.</p></div>
+  </div>
+</div></section>
+
+<section id="price"><div class="wrap">
+  <h2>Price</h2>
+  <div class="price">
+    <div>
+      <div class="kicker">Sample</div>
+      <div class="amt">$0</div>
+      <div class="per">one instrument, up to 7 days</div>
+      <ul>
+        <li>The full report on a short window</li>
+        <li>To see whether the numbers on your data say anything</li>
+        <li>One per desk</li>
+      </ul>
+    </div>
+    <div class="pick">
+      <div class="kicker">Single audit</div>
+      <div class="amt">$299</div>
+      <div class="per">per audit</div>
+      <ul>
+        <li>Up to 5 instruments, 90 days of fills</li>
+        <li>PDF report and JSON</li>
+        <li>One round of questions on the findings</li>
+        <li>Records deleted after delivery</li>
+      </ul>
+    </div>
+    <div>
+      <div class="kicker">Desk</div>
+      <div class="amt">$899</div>
+      <div class="per">per month</div>
+      <ul>
+        <li>Audits on demand, up to 10 instruments</li>
+        <li>Weekly refresh on the same window</li>
+        <li>Month-over-month comparison</li>
+        <li>Cancel any month</li>
+      </ul>
+    </div>
+  </div>
+  <p class="small" style="margin-top:14px">Launch pricing. No desk has paid it yet: this is version 0.1 and
+  the price will be revisited once a few audits are through. Nothing here is billed until you have seen
+  the sample on your own data and said yes to a paid window.</p>
+  <div class="honest" style="margin-top:18px">
+    <h3>How you pay</h3>
+    <p style="margin-bottom:0">There is no card form on this site, and none is sent by email. You send a
+    request, we agree the instrument and the window with you, and you get an invoice. Work starts when it is
+    paid. Nothing is charged before that.</p>
+  </div>
+</div></section>
+
+<section id="limits"><div class="wrap">
+  <h2>What this is not</h2>
+  <div class="honest">
+    <h3>Read this before you buy</h3>
+    <ul>
+      <li><strong>It is not a signal, a bot, or advice.</strong> The report measures what your execution
+      already did. It does not predict prices and it is not investment advice.</li>
+      <li><strong>No promise of profit.</strong> Lower execution cost is not the same as a profitable
+      strategy, and a good window is not a forecast of the next one.</li>
+      <li><strong>It sees fills, not orders.</strong> Orders you did not send, liquidity that was not
+      there, and the reasoning behind a trade are outside the data.</li>
+      <li><strong>Public bar data, no order book.</strong> One-minute bars, no queue position, no
+      participant identity. Anything needing the book is reported as not measurable rather than guessed.</li>
+      <li><strong>Markouts are evidence, not proof.</strong> A negative markout is what being picked off
+      looks like, and it is also what a directional move looks like. The report says so next to the number.</li>
+      <li><strong>Version 0.1.</strong> The engine, the method and the parameter set are published with
+      the report. If a cut cannot be measured on your data, the report says that instead of filling the gap.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="start"><div class="wrap">
+  <h2>Start</h2>
+  <div class="grid two">
+    <div>
+      <h3>Run the free sample</h3>
+      <p class="small">Send one instrument's fills for up to seven days, with the venue and the window.
+      You get the full report back, and a plain answer on whether the sample is large enough to say
+      anything at all. By email only: no account, no card form.</p>
+      <p class="small"><strong>ahmedpdf445@gmail.com</strong> &middot; subject line: <span class="mono">sample audit</span></p>
+    </div>
+    <div>
+      <h3>What to send</h3>
+      <dl class="kv">
+        <dt>Required</dt><dd>time, instrument, side, quantity, fill price</dd>
+        <dt>Optional</dt><dd>fee, order id, venue, decision price</dd>
+        <dt>Format</dt><dd>CSV, XLSX, or a venue export</dd>
+        <dt>Window</dt><dd>up to 90 days, one to five instruments</dd>
+        <dt>Never</dt><dd>keys, passwords, account access</dd>
+      </dl>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p>Sentinel Fill Audit &middot; method v0.1 &middot; built on the GHOST order-flow method, published
+  with its results and its failures. Measurement only: no trading access, no keys, no order placement,
+  no advice.</p>
+  <p>Figures in every report are measured on the supplied records and stated public market data.
+  Simulated examples are labelled as simulated.</p>
+  <p>Sentinel Holdings Group is a trading name. No company registration number or address is claimed on
+  this page, and none should be read into it.</p>
+</div></footer>
+
+</body>
+</html>
